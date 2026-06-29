@@ -47,7 +47,7 @@ function Profile({ onBack }) {
 
   const loadProfile = async (uid) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/profile?userId=${uid}`)
+      const response = await axios.get(`https://pcodproject.onrender.com/api/users/profile?userId=${uid}`)
       const user = response.data.user
 
       if (user) {
@@ -81,7 +81,7 @@ function Profile({ onBack }) {
 
   const handleSave = async () => {
     try {
-      await axios.put('http://localhost:5000/api/users/profile', {
+      await axios.put('https://pcodproject.onrender.com/api/users/profile', {
         userId,
         name: profile.name,
         age: profile.age ? parseInt(profile.age) : null,

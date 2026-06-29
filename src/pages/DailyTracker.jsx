@@ -49,7 +49,7 @@ function DailyTracker({ onBack }) {
 
   const loadTodayEntry = async (uid) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/entries/today?userId=${uid}`)
+      const response = await axios.get(`https://pcodproject.onrender.com/api/entries/today?userId=${uid}`)
       const entry = response.data.entry
 
       if (entry) {
@@ -74,7 +74,7 @@ function DailyTracker({ onBack }) {
 
   const loadEntries = async (uid) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/entries?userId=${uid}`)
+      const response = await axios.get(`https://pcodproject.onrender.com/api/entries?userId=${uid}`)
       setHistory(response.data.entries)
     } catch (error) {
       console.error('Error loading entries:', error)
@@ -110,7 +110,7 @@ function DailyTracker({ onBack }) {
         notes: ''
       }
 
-      await axios.post('http://localhost:5000/api/entries', newEntry)
+      await axios.post('https://pcodproject.onrender.com/api/entries', newEntry)
 
       // Reload today's entry to get the ID and update history
       await loadTodayEntry(userId)
@@ -126,7 +126,7 @@ function DailyTracker({ onBack }) {
     if (!todayEntryId) return
 
     try {
-      await axios.delete(`http://localhost:5000/api/entries/${todayEntryId}`)
+      await axios.delete(`https://pcodproject.onrender.com/api/entries/${todayEntryId}`)
 
       // Clear form
       setWater(0)
@@ -147,7 +147,7 @@ function DailyTracker({ onBack }) {
 
   const deleteEntry = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/entries/${id}`)
+      await axios.delete(`https://pcodproject.onrender.com/api/entries/${id}`)
       setHistory(history.filter(entry => entry._id !== id))
     } catch (error) {
       console.error('Error deleting entry:', error)
@@ -168,7 +168,7 @@ function DailyTracker({ onBack }) {
 
   const saveEdit = async () => {
     try {
-      const response = await axios.put(`http://localhost:5000/api/entries/${editingId}`, editData)
+      const response = await axios.put(`https://pcodproject.onrender.com/api/entries/${editingId}`, editData)
       setHistory(history.map(entry =>
         entry._id === editingId ? response.data.entry : entry
       ))

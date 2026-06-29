@@ -92,7 +92,7 @@ function Signup({ onBackToWelcome, onSignupSuccess }) {
     setLoading(true)
 
     try {
-      const response = await axios.post('http://localhost:5000/api/users/signup', {
+      const response = await axios.post('https://pcodproject.onrender.com/api/users/signup', {
         name: formData.name,
         email: formData.email,
         password: formData.password
@@ -100,7 +100,7 @@ function Signup({ onBackToWelcome, onSignupSuccess }) {
 
       if (response.status === 201) {
         // Auto-login after successful signup
-        const loginResponse = await axios.post('http://localhost:5000/api/users/login', {
+        const loginResponse = await axios.post('https://pcodproject.onrender.com/api/users/login', {
           email: formData.email,
           password: formData.password
         })

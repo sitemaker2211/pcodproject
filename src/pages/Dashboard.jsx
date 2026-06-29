@@ -44,7 +44,7 @@ function Dashboard({ onPageChange }) {
 
   const loadUserProfile = async (uid) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/profile?userId=${uid}`)
+      const response = await axios.get(`https://pcodproject.onrender.com/api/users/profile?userId=${uid}`)
       const user = response.data.user
       if (user) {
         setUserName(user.name || 'there')
@@ -57,7 +57,7 @@ function Dashboard({ onPageChange }) {
 
   const loadTodayEntry = async (uid) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/entries/today?userId=${uid}`)
+      const response = await axios.get(`https://pcodproject.onrender.com/api/entries/today?userId=${uid}`)
       const entry = response.data.entry
 
       if (entry) {

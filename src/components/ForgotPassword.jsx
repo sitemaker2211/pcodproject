@@ -90,7 +90,7 @@ function ForgotPassword({ onBackToLogin }) {
     setLoading(true)
 
     try {
-      const response = await axios.post('http://localhost:5000/api/users/forgot-password', {
+      const response = await axios.post('https://pcodproject.onrender.com/api/users/forgot-password', {
         email: formData.email,
         newPassword: formData.newPassword
       })
